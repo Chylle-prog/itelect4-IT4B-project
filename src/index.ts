@@ -24,12 +24,14 @@ logMessage(greet(projectName, currentYear));
 let anything: any = "hello";
 anything = 42; // No error
 anything = true; // No error
+
 // unknown -- the safer version of any
 // You MUST check the type before using it
 let userInput: unknown = "test";
 if (typeof userInput === "string") {
 console.log(userInput.toUpperCase()); // OK -- TypeScript knows it's a string here
 }
+
 // never -- a function that NEVER returns
 // Used when a function always throws an error or loops forever
 function throwError(message: string): never {
