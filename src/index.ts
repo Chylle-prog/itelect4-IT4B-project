@@ -1,3 +1,6 @@
+// At the TOP of src/index.ts
+import type { User, Course, Submission } from "../types/index";
+
 // ===== PRIMITIVE TYPE ANNOTATIONS =====
 // Variables with explicit types
 const projectName: string = "itelect4-project";
@@ -37,3 +40,43 @@ console.log(userInput.toUpperCase()); // OK -- TypeScript knows it's a string he
 function throwError(message: string): never {
 throw new Error(message);
 }
+
+// ===== USING INTERFACES =====
+const student: User = {
+id: 1,
+name: "Juan dela Cruz",
+email: "juan@example.com",
+role: "student",
+isActive: true,
+};
+const course: Course = {
+code: "ITELECT4",
+title: "IT Elective 4",
+units: 3,
+semester: "1st Semester 2026-2027",
+};
+console.log(student);
+console.log(course);
+
+// ===== TYPE NARROWING =====
+import type { StringOrNumber } from "../types/index";
+// Narrowing with typeof
+// Without the if-check, TypeScript would error:
+// Property 'toUpperCase' does not exist on type 'number'
+function processInput(input: StringOrNumber): string {
+if (typeof input === "string") {
+return input.toUpperCase(); // TypeScript knows: input is string here
+}
+return input.toFixed(2); // TypeScript knows: input is number here
+}
+// Narrowing with instanceof
+// Used with class instances like Date, Error, etc.
+function formatDate(value: string | Date): string {
+if (value instanceof Date) {
+return value.toLocaleDateString(); // TypeScript knows: it's a Date
+}
+return value; // TypeScript knows: it's a string
+}
+console.log(processInput("hello")); // HELLO
+console.log(processInput(3.14159)); // 3.14
+console.log(formatDate(new Date())); // e.g. 7/4/2026
